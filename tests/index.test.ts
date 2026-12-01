@@ -1,16 +1,12 @@
-const test = require('tape');
-const isFunction = require('lodash.isfunction');
-const forEach = require('lodash.foreach');
+import { describe, expect, it } from 'vitest';
+import { zeckendorf } from 'zeckendorf';
 
-const zeckendorf = require('../');
+describe('zeckendorf', () => {
+  it('should be a function', () => {
+    expect(zeckendorf).toBeTypeOf('function');
+  });
 
-test('exports a function', (t) => {
-  t.plan(1);
-  t.ok(isFunction(zeckendorf));
-});
-
-test('calculates zeckendorf representations', (t) => {
-  const EXPECTED = [
+  it.each([
     [0, 0],
     [1, 1],
     [2, 10],
@@ -45,14 +41,7 @@ test('calculates zeckendorf representations', (t) => {
     [31, 1010010],
     [32, 1010100],
     [33, 1010101],
-  ];
-
-  t.plan(EXPECTED.length * 2);
-
-  forEach(EXPECTED, (n) => {
-    t.doesNotThrow(() => {
-      zeckendorf(n[0]);
-    });
-    t.equal(zeckendorf(n[0]), n[1]);
+  ])('should represent %i as %i', (n, expected) => {
+    expect(zeckendorf(n)).toBe(expected);
   });
 });
