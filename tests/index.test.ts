@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { zeckendorf } from 'zeckendorf';
+import { zeckendorf, zeckendorfDigits } from 'zeckendorf';
 
 describe('zeckendorf', () => {
   it('should be a function', () => {
@@ -43,5 +43,13 @@ describe('zeckendorf', () => {
     [33, 1010101],
   ])('should represent %i as %i', (n, expected) => {
     expect(zeckendorf(n)).toBe(expected);
+    expect(zeckendorfDigits(n)).toBe(String(expected));
+  });
+});
+
+describe('zeckendorfDigits', () => {
+  it('preserves the last digit when the numeric representation rounds', () => {
+    expect(zeckendorfDigits(2584)).toBe('10000000000000000');
+    expect(zeckendorfDigits(2585)).toBe('10000000000000001');
   });
 });

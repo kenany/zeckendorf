@@ -5,7 +5,8 @@ import forEachRight from 'lodash.foreachright';
  *
  * @param n The non-negative integer to represent.
  * @returns A number whose decimal digits are the Zeckendorf representation of
- *   `n`, from the largest Fibonacci number down to `1`.
+ *   `n`, from the largest Fibonacci number down to `1`. For long representations
+ *   use {@link zeckendorfDigits} to avoid rounding.
  *
  * @example
  * ```ts
@@ -14,8 +15,18 @@ import forEachRight from 'lodash.foreachright';
  * ```
  */
 export function zeckendorf(n: number): number {
+  return Number.parseInt(zeckendorfDigits(n), 10);
+}
+
+/**
+ * Returns the Zeckendorf digits without converting them to a decimal number.
+ *
+ * @param n The non-negative safe integer to represent.
+ * @returns The digits from the largest Fibonacci number down to `1`.
+ */
+export function zeckendorfDigits(n: number): string {
   if (n === 0) {
-    return 0;
+    return '0';
   }
 
   const fibs = [1];
@@ -32,5 +43,5 @@ export function zeckendorf(n: number): number {
       n -= fib;
     }
   });
-  return Number.parseInt(sb, 10);
+  return sb;
 }
